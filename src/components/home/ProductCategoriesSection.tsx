@@ -1,142 +1,91 @@
 'use client';
 
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { BASE_TYPES } from '@/data/valves';
 
-const GRID_SPANS = [
-  'md:col-span-2 md:row-span-2', // ball valve - large
-  'md:col-span-1',
-  'md:col-span-1',
-  'md:col-span-1',
-  'md:col-span-1',
-  'md:col-span-2', // butterfly - wide
-  'md:col-span-1',
-  'md:col-span-1',
-];
-
-const CARD_COLORS = [
-  { bg: 'rgba(14,165,233,0.08)', border: 'rgba(14,165,233,0.3)', accent: '#0ea5e9' },
-  { bg: 'rgba(99,102,241,0.08)', border: 'rgba(99,102,241,0.3)', accent: '#818cf8' },
-  { bg: 'rgba(245,158,11,0.08)', border: 'rgba(245,158,11,0.3)', accent: '#f59e0b' },
-  { bg: 'rgba(34,197,94,0.08)', border: 'rgba(34,197,94,0.3)', accent: '#22c55e' },
-  { bg: 'rgba(239,68,68,0.08)', border: 'rgba(239,68,68,0.3)', accent: '#ef4444' },
-  { bg: 'rgba(168,85,247,0.08)', border: 'rgba(168,85,247,0.3)', accent: '#a855f7' },
-  { bg: 'rgba(14,165,233,0.05)', border: 'rgba(14,165,233,0.2)', accent: '#7dd3fc' },
-  { bg: 'rgba(20,184,166,0.08)', border: 'rgba(20,184,166,0.3)', accent: '#2dd4bf' },
-];
-
 export function ProductCategoriesSection() {
   const reduce = useReducedMotion();
+  const t = useTranslations('home.categories');
+  const tc = useTranslations('common');
   const displayed = BASE_TYPES.slice(0, 8);
 
   return (
-    <section className="py-24">
+    <section className="cv-auto py-24">
       <div className="container-grid">
-        {/* Header */}
         <div className="mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
-            11 Valve Families.{' '}
-            <span className="text-gradient-accent">12,000+ SKUs.</span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-4">
+            {t('title1')}{' '}
+            <span className="text-gradient-accent">{t('title2')}</span>
           </h2>
-          <p className="text-[var(--text-secondary)] text-lg max-w-[560px]">
-            From precision instrument valves to heavy-duty pipeline isolation - every combination of actuation, material, connection, and pressure class.
+          <p className="text-[var(--text-secondary)] text-lg max-w-[600px]">
+            {t('subtitle')}
           </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          {displayed.map((valve, i) => {
-            const color = CARD_COLORS[i % CARD_COLORS.length];
-            const span = GRID_SPANS[i] ?? '';
-            const isLarge = i === 0;
-
-            return (
-              <motion.div
-                key={valve.slug}
-                className={`${span}`}
-                initial={reduce ? false : { opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {displayed.map((valve, i) => (
+            <motion.div
+              key={valve.slug}
+              className="card-cq"
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: i * 0.04 }}
+            >
+              <Link
+                href={`/products/${valve.slug}`}
+                className="group flex flex-col h-full rounded-xl border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden hover:border-[var(--border-strong)] hover:bg-[var(--bg-raised)] transition-all"
               >
-                <Link
-                  href={`/products/${valve.slug}`}
-                  className="group relative flex flex-col justify-between h-full min-h-[180px] p-5 rounded-xl border overflow-hidden transition-all duration-300 hover:scale-[1.01]"
-                  style={{
-                    background: color.bg,
-                    borderColor: color.border,
-                  }}
-                >
-                  {/* Background image */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500"
-                    style={{
-                      backgroundImage: `url(https://picsum.photos/seed/${valve.slug}/600/400)`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                    }}
+                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-base)]">
+                  <img
+                    src={valve.image}
+                    alt={valve.alt}
+                    width={600}
+                    height={450}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
                   />
+                  <span
+                    className="absolute top-2.5 start-2.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-black/75 text-[var(--accent)] border border-[var(--border)]"
+                    dir="ltr"
+                  >
+                    {valve.code}
+                  </span>
+                </div>
 
-                  {/* Glow on hover */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    style={{
-                      background: `radial-gradient(circle at 50% 50%, ${color.accent}15 0%, transparent 70%)`,
-                    }}
-                  />
-
-                  <div className="relative z-10">
-                    {/* Count chip */}
-                    <div className="flex items-start justify-between mb-3">
-                      <span
-                        className="text-xs font-mono font-semibold px-2 py-0.5 rounded-md"
-                        style={{ color: color.accent, background: `${color.accent}20` }}
-                      >
-                        {valve.count}+ SKUs
-                      </span>
-                      <ArrowUpRight
-                        size={18}
-                        className="opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                        style={{ color: color.accent }}
-                      />
-                    </div>
-
-                    <h3
-                      className={`font-bold text-[var(--text-primary)] mb-1.5 ${isLarge ? 'text-2xl' : 'text-base'}`}
-                    >
+                <div className="flex flex-col flex-1 p-4">
+                  <div className="flex items-start justify-between gap-2 mb-1.5">
+                    <h3 className="font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors text-base">
                       {valve.name}
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2">
-                      {valve.desc}
-                    </p>
+                    <ArrowUpRight
+                      size={16}
+                      className="text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
                   </div>
-
-                  {/* Chinese name - decorative */}
-                  {isLarge && (
-                    <div className="relative z-10 mt-4">
-                      <span
-                        className="text-5xl font-bold opacity-10"
-                        style={{ color: color.accent }}
-                      >
-                        {valve.cn}
-                      </span>
-                    </div>
-                  )}
-                </Link>
-              </motion.div>
-            );
-          })}
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed line-clamp-2 flex-1">
+                    {valve.desc}
+                  </p>
+                  <div className="mt-3 pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+                    <span className="text-[var(--accent)]">{valve.count}+ {tc('skuCount')}</span>
+                    <span>ASME / API</span>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
 
-        {/* CTA row */}
-        <div className="mt-8 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <Link
             href="/products"
             className="flex items-center gap-2 px-6 py-3 bg-white/5 text-[var(--text-primary)] font-medium rounded-xl border border-[var(--border-strong)] hover:bg-white/10 transition-all"
           >
-            View All 11 Valve Families <ArrowUpRight size={16} />
+            {tc('viewAllValves')} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

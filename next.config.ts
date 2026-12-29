@@ -3,17 +3,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
-const nextConfig: NextConfig = { output: "standalone",
+const nextConfig: NextConfig = {
+  output: 'standalone',
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-      },
-    ],
+    unoptimized: true,
   },
-  // For Cloudflare Pages deployment with @opennextjs/cloudflare
-  // Already configured in wrangler.jsonc
 };
 
 export default withNextIntl(nextConfig);

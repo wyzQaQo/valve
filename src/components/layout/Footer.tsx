@@ -1,115 +1,183 @@
-import Link from 'next/link';
-import { Factory, Envelope, Phone, MapPin } from '@phosphor-icons/react/dist/ssr';
-import { BASE_TYPES, INDUSTRIES } from '@/data/valves';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+import { Envelope, WhatsappLogo } from '@phosphor-icons/react/dist/ssr';
+import { BASE_TYPES, INDUSTRIES, SITE_CONTACT } from '@/data/valves';
 
-const FOOTER_LINKS = {
-  Products: BASE_TYPES.slice(0, 6).map(b => ({ label: b.name, href: `/products/${b.slug}` })),
-  Industries: INDUSTRIES.slice(0, 5).map(i => ({ label: i.name, href: `/industries/${i.slug}` })),
-  Company: [
-    { label: 'About Us', href: '/about' },
-    { label: 'Factory Tour', href: '/factory' },
-    { label: 'Certificates', href: '/certificates' },
-    { label: 'Case Studies', href: '/case-studies' },
-    { label: 'Blog', href: '/blog' },
-  ],
-  Resources: [
-    { label: 'Product Catalog', href: '/resources/catalog' },
-    { label: 'Technical Datasheets', href: '/resources/datasheets' },
-    { label: 'CAD Drawings', href: '/resources/cad' },
-    { label: 'Installation Guides', href: '/resources/manuals' },
-    { label: 'Request Quote', href: '/rfq' },
-  ],
+const LOCALE_NAMES: Record<string, string> = {
+  en: 'English (EN)',
+  de: 'Deutsch (DE)',
+  es: 'Español (ES)',
+  ar: 'العربية (AR)',
 };
 
-export function Footer() {
+export async function Footer() {
+  const t = await getTranslations('footer');
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-[#030b16] border-t border-[rgba(14,165,233,0.1)]">
+    <footer className="cv-auto bg-[#030b16] border-t border-[rgba(14,165,233,0.12)]">
       <div className="container-grid py-16">
-        {/* Top: Brand + Contact + Links */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-12">
-          {/* Brand */}
+          {/* Brand + Contact */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5 mb-5">
-              <div className="relative w-8 h-8">
-                <div className="absolute inset-0 rounded-lg bg-[var(--accent)] opacity-20" />
-                <Factory size={20} weight="bold" className="absolute inset-0 m-auto text-[var(--accent)]" />
-              </div>
-              <span className="font-semibold text-lg text-[var(--text-primary)]">
-                Valve<span className="text-[var(--accent)]">Master</span>
+              <img
+                src="/logo.svg"
+                alt="100valves logo"
+                width={30}
+                height={30}
+                className="rounded-md"
+              />
+              <span className="font-bold text-lg text-[var(--text-primary)]" dir="ltr">
+                100<span className="text-[var(--accent)]">valves</span>
               </span>
             </Link>
-            <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-6 max-w-[280px]">
-              Industrial flow control engineering for oil & gas, chemical, water treatment, and power generation industries worldwide.
+            <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-6 max-w-[300px]">
+              {t('description')}
             </p>
             <div className="flex flex-col gap-3">
               <a
-                href="mailto:sales@valvemaster.com"
+                href={`mailto:${SITE_CONTACT.email}`}
                 className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
               >
-                <Envelope size={15} className="text-[var(--accent)] flex-shrink-0" />
-                sales@valvemaster.com
+                <Envelope size={16} className="text-[var(--accent)] flex-shrink-0" aria-hidden="true" />
+                <span dir="ltr">{SITE_CONTACT.email}</span>
               </a>
               <a
-                href="tel:+8613800000000"
-                className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                href={SITE_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-sm text-emerald-400 hover:text-emerald-300 transition-colors"
               >
-                <Phone size={15} className="text-[var(--accent)] flex-shrink-0" />
-                +86 138 0000 0000
+                <WhatsappLogo size={16} weight="fill" className="text-[#25D366] flex-shrink-0" aria-hidden="true" />
+                <span dir="ltr">{SITE_CONTACT.whatsappDisplay}</span>
               </a>
-              <div className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                <MapPin size={15} className="text-[var(--accent)] flex-shrink-0 mt-0.5" />
-                <span>Industrial Zone, Wenzhou, Zhejiang, China</span>
-              </div>
             </div>
           </div>
 
-          {/* Link Groups */}
-          {Object.entries(FOOTER_LINKS).map(([group, links]) => (
-            <div key={group} className="lg:col-span-1">
-              <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider mb-4">
-                {group}
-              </h3>
-              <ul className="flex flex-col gap-2.5">
-                {links.map(link => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Products */}
+          <div>
+            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider mb-4">
+              {t('products')}
+            </h3>
+            <ul className="flex flex-col gap-2.5">
+              {BASE_TYPES.slice(0, 6).map((b) => (
+                <li key={b.slug}>
+                  <Link
+                    href={`/products/${b.slug}`}
+                    className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    {b.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Industries */}
+          <div>
+            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider mb-4">
+              {t('industries')}
+            </h3>
+            <ul className="flex flex-col gap-2.5">
+              {INDUSTRIES.slice(0, 6).map((i) => (
+                <li key={i.slug}>
+                  <Link
+                    href={`/industries/${i.slug}`}
+                    className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    {i.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Engineering */}
+          <div>
+            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider mb-4">
+              {t('engineering')}
+            </h3>
+            <ul className="flex flex-col gap-2.5">
+              <li>
+                <Link
+                  href="/products/super-duplex-cryogenic-valve"
+                  className="text-sm text-[var(--accent)] hover:underline"
+                >
+                  {t('cryoLink')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/solutions"
+                  className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                >
+                  {t('solutionsLink')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/rfq"
+                  className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                >
+                  {t('requestQuote')}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                >
+                  {t('contactUs')}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Languages */}
+          <div>
+            <h3 className="text-xs font-semibold text-[var(--text-primary)] uppercase tracking-wider mb-4">
+              {t('languages')}
+            </h3>
+            <ul className="flex flex-col gap-2.5">
+              {routing.locales.map((loc) => (
+                <li key={loc}>
+                  <Link
+                    href="/"
+                    locale={loc}
+                    className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    {LOCALE_NAMES[loc]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        {/* Certifications strip */}
         <div className="border-t border-[var(--border)] pt-8 mb-8">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs text-[var(--text-muted)] mr-2">Certified:</span>
-            {['ISO 9001:2015', 'API 6D', 'CE PED', 'ATEX', 'BV Marine', 'NACE MR0175'].map(cert => (
-              <span key={cert} className="badge-industrial">
-                {cert}
+            <span className="text-xs text-[var(--text-muted)] me-2">{t('certified')}</span>
+            {['ASME B16.34', 'API 6D', 'API 600', 'BS 6364', 'ISO 15848-1 Class AH', 'NACE MR0175', 'EN 10204 3.1'].map((std) => (
+              <span key={std} className="badge-industrial" dir="ltr">
+                {std}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div className="border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[var(--text-muted)]">
-            &copy; {new Date().getFullYear()} ValveMaster Industrial Co., Ltd. All rights reserved.
+            {t('copyright', { year })}
           </p>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-of-service" className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
-              Terms of Service
-            </Link>
-          </div>
+          <a
+            href={`mailto:${SITE_CONTACT.email}`}
+            className="text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent)]"
+            dir="ltr"
+          >
+            {SITE_CONTACT.email} · {SITE_CONTACT.whatsappDisplay}
+          </a>
         </div>
       </div>
     </footer>

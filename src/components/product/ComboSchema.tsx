@@ -1,12 +1,22 @@
-import { BASE_TYPES } from '@/data/valves';
+import { SITE_CONTACT } from '@/data/valves';
 
 interface ComboSchemaProps {
   data: Record<string, unknown>;
+  locale: string;
+  category: string;
+  attribute: string;
+  image?: string;
 }
 
-export function ComboSchema({ data }: ComboSchemaProps) {
-  // Inject base product URL for the current valve type
-  const baseUrl = `https://100duplex.com/products/${(data.name as string).split(' ').pop()?.toLowerCase().replace(/\s+/g, '-')}`;
+export function ComboSchema({
+  data,
+  locale,
+  category,
+  attribute,
+  image = SITE_CONTACT.ogImage,
+}: ComboSchemaProps) {
+  const fullUrl = `${SITE_CONTACT.url}/${locale}/products/${category}/${attribute}`;
+  const fullImage = image.startsWith('http') ? image : `${SITE_CONTACT.url}${image}`;
 
   return (
     <script
@@ -14,8 +24,8 @@ export function ComboSchema({ data }: ComboSchemaProps) {
       dangerouslySetInnerHTML={{
         __html: JSON.stringify({
           ...data,
-          url: baseUrl,
-          image: `https://picsum.photos/seed/valve-${Date.now() % 1000}/800/600`,
+          url: fullUrl,
+          image: [fullImage],
         }),
       }}
     />

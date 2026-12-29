@@ -1,77 +1,107 @@
 'use client';
 
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Gear, Wrench, Cube } from '@phosphor-icons/react';
-import { ACTUATIONS, MATERIALS, CONNECTIONS, PRESSURES, BASE_TYPES } from '@/data/valves';
+import { ACTUATIONS, MATERIALS, PRESSURES } from '@/data/valves';
 
-const EXAMPLE_SKUS = [
-  'Pneumatic Flanged 316L Ball Valve PN16',
-  'Electric WCB Gate Valve Class 150 Flanged',
-  'Manual PTFE Butterfly Valve PN10 Wafer',
-  'Pneumatic 304SS Globe Valve PN25 Flanged',
-  'Electric CF8M Ball Valve Class 300 Flanged',
-  'Manual Duplex Check Valve Class 600 Socket Weld',
+const POPULAR_COMBOS = [
+  {
+    label: 'Super Duplex F53 Cryogenic Ball Valve Class 600',
+    href: '/products/super-duplex-cryogenic-valve/pneumatic-flanged-super-duplex-f53-class600',
+  },
+  {
+    label: 'Cryogenic Extended-Bonnet Gate Valve Class 900',
+    href: '/products/super-duplex-cryogenic-valve/manual-flanged-super-duplex-f53-class900',
+  },
+  {
+    label: 'High-Pressure H2 Forged 316L Ball Valve Class 1500',
+    href: '/products/super-duplex-cryogenic-valve/electric-butt-weld-316l-class1500',
+  },
+  {
+    label: 'Pneumatic Flanged 316L Ball Valve PN16',
+    href: '/products/ball-valve/pneumatic-flanged-316l-pn16',
+  },
+  {
+    label: 'Electric Flanged WCB Gate Valve',
+    href: '/products/gate-valve/electric-flanged-wcb',
+  },
+  {
+    label: 'Manual Duplex 2205 Check Valve Class 300',
+    href: '/products/check-valve/manual-flanged-duplex-class300',
+  },
 ];
 
 export function SEOParameterSection() {
   const reduce = useReducedMotion();
+  const t = useTranslations('home.parameters');
 
   return (
-    <section className="py-24">
+    <section className="cv-auto py-24">
       <div className="container-grid">
-        {/* Header */}
         <motion.div
-          className="max-w-[680px] mb-14"
-          initial={reduce ? false : { opacity: 0, y: 24 }}
+          className="max-w-[700px] mb-14"
+          initial={reduce ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-4 leading-[1.1]">
-            Find Your Valve by{' '}
-            <span className="text-gradient-accent">Exact Specification</span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-4 leading-[1.1]">
+            {t('title1')}{' '}
+            <span className="text-gradient-accent">{t('title2')}</span>
           </h2>
           <p className="text-[var(--text-secondary)] text-lg leading-relaxed">
-            Our parametric catalog generates precise product pages for every combination of actuation, material, connection, and pressure class. Search the way engineers search.
+            {t('subtitle')}
           </p>
         </motion.div>
 
-        {/* Parameter Filter UI - visual demo */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
           {[
             {
               icon: Gear,
-              label: 'Actuation Type',
+              label: t('actuation'),
               color: '#0ea5e9',
-              items: ACTUATIONS.map(a => ({ label: a.name, sub: a.label, href: `/products/ball-valve/${a.slug}` })),
+              items: ACTUATIONS.map((a) => ({
+                label: a.name,
+                sub: a.label,
+                href: `/products/ball-valve/${a.slug}`,
+              })),
             },
             {
               icon: Cube,
-              label: 'Body Material',
+              label: t('material'),
               color: '#a855f7',
-              items: MATERIALS.map(m => ({ label: m.short, sub: m.name, href: `/products/ball-valve/${m.slug}` })),
+              items: MATERIALS.map((m) => ({
+                label: m.short,
+                sub: m.name,
+                href: `/products/super-duplex-cryogenic-valve/${m.slug}`,
+              })),
             },
             {
               icon: Wrench,
-              label: 'Pressure Rating',
+              label: t('pressure'),
               color: '#f59e0b',
-              items: PRESSURES.slice(0, 4).map(p => ({ label: p.name, sub: `${p.bar} bar`, href: `/products/ball-valve/${p.slug}` })),
+              items: PRESSURES.slice(0, 6).map((p) => ({
+                label: p.name,
+                sub: `${p.bar} bar`,
+                href: `/products/ball-valve/${p.slug}`,
+              })),
             },
           ].map((group, gi) => (
             <motion.div
               key={group.label}
               className="flex flex-col gap-3 p-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)]"
-              initial={reduce ? false : { opacity: 0, y: 24 }}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: gi * 0.1 }}
+              transition={{ duration: 0.55, delay: gi * 0.08 }}
             >
               <div className="flex items-center gap-2.5 mb-1">
-                <group.icon size={18} style={{ color: group.color }} />
+                <group.icon size={18} style={{ color: group.color }} aria-hidden="true" />
                 <span className="text-sm font-semibold text-[var(--text-primary)]">{group.label}</span>
               </div>
-              {group.items.map(item => (
+              {group.items.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
@@ -83,35 +113,33 @@ export function SEOParameterSection() {
                     </span>
                     <span className="block text-xs text-[var(--text-muted)]">{item.sub}</span>
                   </div>
-                  <ArrowRight size={14} className="text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight
+                    size={14}
+                    className="text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
             </motion.div>
           ))}
         </div>
 
-        {/* SKU example carousel */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <div>
           <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider mb-4 font-medium">
-            Popular Search Combinations
+            {t('popular')}
           </p>
           <div className="flex flex-wrap gap-2">
-            {EXAMPLE_SKUS.map((sku) => (
+            {POPULAR_COMBOS.map((combo) => (
               <Link
-                key={sku}
-                href={`/products?q=${encodeURIComponent(sku)}`}
+                key={combo.href}
+                href={combo.href}
                 className="flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent)] hover:border-[var(--border-strong)] hover:bg-[rgba(14,165,233,0.06)] transition-all"
               >
-                {sku}
+                {combo.label}
               </Link>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
