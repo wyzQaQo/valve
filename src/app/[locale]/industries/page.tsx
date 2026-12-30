@@ -57,7 +57,7 @@ export default async function IndustriesPage({
               href={`/industries/${industry.slug}`}
               className="card-cq group relative flex flex-col rounded-2xl overflow-hidden border border-[var(--border)] hover:border-[var(--border-strong)] transition-all"
             >
-              <div className="relative h-[220px] overflow-hidden bg-[var(--bg-base)]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-base)]">
                 <img
                   src={industry.img}
                   alt={industry.alt}

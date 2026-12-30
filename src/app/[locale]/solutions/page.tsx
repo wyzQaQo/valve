@@ -101,7 +101,7 @@ export default async function SolutionsPage({
                   href={`/industries/${industry.slug}`}
                   className="card-cq group flex flex-col bg-[var(--bg-card)] border border-[var(--border)] rounded-xl overflow-hidden hover:border-[var(--accent)]/50 transition-all"
                 >
-                  <div className="relative h-48 overflow-hidden bg-[var(--bg-base)]">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-base)]">
                     <img
                       src={industry.img}
                       alt={industry.alt}

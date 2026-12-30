@@ -99,7 +99,7 @@ export default async function CategoryPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="lg:col-span-2">
             {/* Hero Photo */}
-            <div className="relative w-full aspect-[16/8] rounded-2xl overflow-hidden mb-8 border border-[var(--border-strong)] bg-[var(--bg-surface)]">
+            <div className="relative w-full aspect-[4/3] max-w-2xl rounded-2xl overflow-hidden mb-8 border border-[var(--border-strong)] bg-[var(--bg-surface)]">
               <img
                 src={valve.image}
                 alt={valve.alt}
