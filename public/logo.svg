@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100valves Engineering logo">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#0ea5e9"/>
-      <stop offset="1" stop-color="#0369a1"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g)"/>
-  <g fill="none" stroke="#fff" stroke-width="2.6">
-    <circle cx="32" cy="24" r="12"/>
-    <path d="M32 12v24M20 24h24M32 36v12"/>
-    <rect x="24" y="46" width="16" height="6" rx="1" fill="#fff" opacity=".85"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100valves Industrial Valve Logo">
+  <polygon points="10,4 54,4 60,10 60,54 54,60 10,60 4,54 4,10" fill="#0A192F" stroke="#F59E0B" stroke-width="2.4"/>
+  <line x1="20" y1="17" x2="44" y2="17" stroke="#F59E0B" stroke-width="4.2" stroke-linecap="round"/>
+  <line x1="32" y1="17" x2="32" y2="36" stroke="#CBD5E1" stroke-width="3.6"/>
+  <polygon points="14,27 32,38 14,49" fill="#38BDF8" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="50,27 32,38 50,49" fill="#38BDF8" stroke="#F8FAFC" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="32" cy="38" r="4.5" fill="#F59E0B"/>
 </svg>
